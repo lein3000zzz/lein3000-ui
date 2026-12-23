@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lein3000-ui demo</title>
+<link rel="stylesheet" href="../src/all.css">
+<link rel="stylesheet" href="../src/system.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="bar">
+  <strong>lein3000-ui</strong>
+  <label>accent hue <input id="hue" type="range" min="0" max="359" value="250"> <output id="hue-value">250</output></label>
+  <label><input id="mono" class="lein-switch" type="checkbox" role="switch"> no accent</label>
+  <span class="line">
+    <button id="open" class="lein-button lein-button-small" type="button">Open all</button>
+    <button id="close" class="lein-button lein-button-small" type="button">Close all</button>
+  </span>
+</header>
+<!-- Each part is shown twice, light and dark. demo.js groups them by
+     category and sorts both by name. -->
+<main id="parts"></main>
+
+<template data-category="Data" title="Bars">
+  <div class="stack">
+    <label>7 of 10 <progress class="lein-bar" max="10" value="7"></progress></label>
+    <label>In the accent <progress class="lein-bar lein-bar-accent" max="10" value="4"></progress></label>
+    <label>Empty <progress class="lein-bar" max="10" value="0"></progress></label>
+  </div>
+</template>
+
+<template data-category="Containers" title="Boxes">
+  <p class="hint">Move the mouse over one, or reach it with Tab.</p>
+  <div class="boxes">
+    <a class="lein-box pad" href="#"><b>A box that is a link</b><span>The whole box is one target.</span></a>
+    <div class="lein-box pad"><b>A box with things in it</b><span>It closes when the keyboard reaches <a href="#">a link</a> inside.</span></div>
+    <div class="lein-box pad wide"><b>A wide one</b><span>The dots sit on one grid for the whole page, so neighbours line up.</span></div>
+  </div>
+</template>
+
+<template data-category="Buttons" title="Icons">
+  <div class="line">
+    <button class="lein-button lein-button-icon" type="button" aria-label="Add"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></button>
+    <button class="lein-button lein-button-icon lein-button-quiet" type="button" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+    <button class="lein-button" type="button"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg>With an icon</button>
+    <button class="lein-button lein-button-icon lein-button-small" type="button" aria-label="Add"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></button>
+  </div>
+</template>
+
+<template data-category="Buttons" title="Kinds">
+  <div class="line">
+    <button class="lein-button lein-button-primary" type="button">Primary</button>
+    <button class="lein-button" type="button">Default</button>
+    <button class="lein-button lein-button-quiet" type="button">Quiet</button>
+    <button class="lein-button lein-button-danger" type="button">Delete</button>
+    <a class="lein-button" href="#">A link</a>
+  </div>
+</template>
+
+<template data-category="Buttons" title="Sizes">
+  <div class="line">
+    <button class="lein-button" type="button">Normal</button>
+    <button class="lein-button lein-button-small" type="button">Small</button>
+    <button class="lein-button lein-button-small lein-button-primary" type="button">Small primary</button>
+    <button class="lein-button lein-button-small lein-button-quiet" type="button">Small quiet</button>
+  </div>
+</template>
+
+<template data-category="Buttons" title="States">
+  <div class="line">
+    <button class="lein-button lein-button-primary" type="button" disabled>Disabled</button>
+    <button class="lein-button" type="button" disabled>Disabled</button>
+    <button class="lein-button lein-button-danger" type="button" disabled>Disabled</button>
+    <button class="lein-button" type="button" aria-busy="true">Saving</button>
+    <button class="lein-button lein-button-primary" type="button" aria-busy="true">Saving</button>
+  </div>
+</template>
+
+<template data-category="Forms" title="Checkboxes">
+  <div class="line">
+    <label><input class="lein-check" type="checkbox" checked> On</label>
+    <label><input class="lein-check" type="checkbox"> Off</label>
+    <label><input class="lein-check" type="checkbox" checked disabled> Disabled</label>
+  </div>
+</template>
+
+<template data-category="Forms" title="Radios">
+  <div class="line">
+    <label><input class="lein-check" type="radio" name="radio" checked> One</label>
+    <label><input class="lein-check" type="radio" name="radio"> Two</label>
+  </div>
+</template>
+
+<template data-category="Forms" title="Switches">
+  <div class="line">
+    <label><input class="lein-switch" type="checkbox" role="switch" checked> On</label>
+    <label><input class="lein-switch" type="checkbox" role="switch"> Off</label>
+    <label><input class="lein-switch" type="checkbox" role="switch" disabled> Disabled</label>
+  </div>
+</template>
+
+<template data-category="Data" title="Chips">
+  <div class="line">
+    <span class="lein-chip">Go</span>
+    <span class="lein-chip">Postgres</span>
+    <span class="lein-chip lein-chip-strong">Strong</span>
+    <span class="lein-chip lein-chip-live">Running</span>
+  </div>
+</template>
+
+<template data-category="Forms" title="Choices">
+  <fieldset class="lein-choice" aria-label="Theme">
+    <label><input type="radio" name="theme" checked>System</label>
+    <label><input type="radio" name="theme">Light</label>
+    <label><input type="radio" name="theme">Dark</label>
+  </fieldset>
+</template>
+
+<template data-category="Containers" title="Collapsibles">
+  <div class="stack">
+    <details class="lein-fold" name="fold" open><summary>First of two</summary><p>Opening the next one closes this one.</p></details>
+    <details class="lein-fold" name="fold"><summary>Second of two</summary><p>They share a name, and the browser does the rest.</p></details>
+    <details class="lein-fold lein-box pad"><summary>In a box</summary><p>The dots follow the new size while the mouse is still on it.</p></details>
+  </div>
+</template>
+
+<template data-category="Basics" title="Colours">
+  <ul class="swatches">
+    <li><i class="s-background"></i>background</li>
+    <li><i class="s-border"></i>border</li>
+    <li><i class="s-card"></i>card</li>
+    <li><i class="s-destructive"></i>destructive</li>
+    <li><i class="s-foreground"></i>foreground</li>
+    <li><i class="s-muted"></i>muted-foreground</li>
+    <li><i class="s-neon"></i>neon</li>
+  </ul>
+</template>
+
+<template data-category="Containers" title="Dialogs">
+  <button class="lein-button" type="button" data-dialog>Open a dialog</button>
+  <dialog class="lein-dialog" aria-label="Delete this page?">
+    <form method="dialog" class="stack">
+      <b>Delete this page?</b>
+      <span class="hint">It cannot be brought back.</span>
+      <div class="line end">
+        <button class="lein-button lein-button-quiet">Cancel</button>
+        <button class="lein-button lein-button-danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+</template>
+
+<template data-category="Basics" title="Fades">
+  <p class="hint">Scroll past these, then back.</p>
+  <div class="stack">
+    <div class="lein-fade lein-box pad"><b>First</b><span>Something to scroll past.</span></div>
+    <div class="lein-fade lein-box pad"><b>Second</b><span>Something to scroll past.</span></div>
+    <div class="lein-fade lein-box pad"><b>Third</b><span>Something to scroll past.</span></div>
+    <div class="lein-fade lein-box pad"><b>Fourth</b><span>Something to scroll past.</span></div>
+    <div class="lein-fade lein-box pad"><b>Fifth</b><span>Something to scroll past.</span></div>
+  </div>
+</template>
+
+<template data-category="Forms" title="Fields">
+  <div class="stack">
+    <label>Name <input class="lein-field" type="text" placeholder="Something short"></label>
+    <label>Address <input class="lein-field" type="text" value="not an address" aria-invalid="true"></label>
+    <label>Region <select class="lein-field"><option>Frankfurt</option><option>Helsinki</option></select></label>
+    <label>Notes <textarea class="lein-field" placeholder="Something longer"></textarea></label>
+    <label>Disabled <input class="lein-field" type="text" value="Cannot be changed" disabled></label>
+  </div>
+</template>
+
+<template data-category="Data" title="Tables">
+  <table class="lein-table">
+    <thead><tr><th>Service</th><th>State</th><th class="lein-table-number">Requests</th></tr></thead>
+    <tbody>
+      <tr><td>api</td><td><span class="lein-chip lein-chip-live">Running</span></td><td class="lein-table-number">12,408</td></tr>
+      <tr><td>web</td><td><span class="lein-chip lein-chip-live">Running</span></td><td class="lein-table-number">9,731</td></tr>
+      <tr><td>worker</td><td><span class="lein-chip">Stopped</span></td><td class="lein-table-number">86</td></tr>
+    </tbody>
+  </table>
+</template>
+
+<template data-category="Containers" title="Tabs">
+  <div class="lein-tabs" role="tablist" aria-label="Example">
+    <button role="tab" type="button" aria-selected="true">Overview</button>
+    <button role="tab" type="button" aria-selected="false" tabindex="-1">Logs</button>
+    <button role="tab" type="button" aria-selected="false" tabindex="-1">Settings</button>
+  </div>
+</template>
+
+<template data-category="Containers" title="Menus">
+  <button class="lein-button" type="button" popovertarget="menu">Open a menu</button>
+  <div class="lein-menu" id="menu" popover>
+    <button type="button">Rename</button>
+    <button type="button">Duplicate</button>
+    <button type="button" disabled>Move</button>
+    <hr>
+    <button class="lein-menu-danger" type="button">Delete</button>
+  </div>
+</template>
+
+<template data-category="Data" title="Code">
+  <div class="stack">
+    <span>In a line: <code class="lein-code">npm run demo</code></span>
+    <pre class="lein-code" tabindex="0">import { start } from "lein3000-ui";
+
+start();</pre>
+  </div>
+</template>
+
+<template data-category="Data" title="Facts">
+  <dl class="lein-facts">
+    <div><dt>Region</dt><dd>Frankfurt</dd></div>
+    <div><dt>Uptime</dt><dd>12 days</dd></div>
+    <div><dt>Version</dt><dd>v0.1.0</dd></div>
+  </dl>
+</template>
+
+<template data-category="Feedback" title="Loading">
+  <div class="stack">
+    <div class="line hint">Fetching <span class="lein-loading" role="img" aria-label="Loading"></span></div>
+    <div class="stack tight" aria-hidden="true">
+      <span class="lein-placeholder"></span>
+      <span class="lein-placeholder"></span>
+      <span class="lein-placeholder short"></span>
+    </div>
+  </div>
+</template>
+
+<template data-category="Feedback" title="Notices">
+  <div class="stack">
+    <div class="lein-notice"><b>Saved</b><span>Everyone with the link sees the new version.</span></div>
+    <div class="lein-notice lein-notice-danger"><b>Not saved</b><span>The server did not answer. Your text is still here.</span></div>
+  </div>
+</template>
+
+<template data-category="Feedback" title="Tooltips">
+  <div class="line">
+    <span class="lein-tip">
+      <button class="lein-button lein-button-icon" type="button" aria-label="Add"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></button>
+      <span class="lein-tooltip" aria-hidden="true">Add</span>
+    </span>
+    <span class="lein-tip">
+      <button class="lein-button" type="button" aria-describedby="tip">Publish</button>
+      <span class="lein-tooltip" role="tooltip" id="tip">Everyone will see it</span>
+    </span>
+  </div>
+</template>
+
+<script type="module" src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* A <details> with a chevron that turns over. Give several the same name
+   attribute and only one stays open. */
+
+.lein-fold > summary { display: flex; align-items: center; gap: 0.7em; list-style: none; cursor: pointer; }
+.lein-fold > summary::-webkit-details-marker { display: none; }
+.lein-fold > summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.lein-fold > summary::after {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  border: 0 solid var(--muted-foreground);
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.lein-fold > summary:hover::after { border-color: var(--foreground); }
+.lein-fold[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+
+/* Where the browser cannot animate to an unknown height, it opens at once and
+   only the fade is left. */
+@media (prefers-reduced-motion: no-preference) {
+  .lein-fold { interpolate-size: allow-keywords; }
+  .lein-fold > summary::after { transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 160ms ease; }
+  .lein-fold::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms ease, content-visibility 320ms allow-discrete;
+  }
+  /* Clipped only while it moves, or it would cut the glow off a box inside. */
+  .lein-fold[open]::details-content {
+    height: auto;
+    overflow: visible;
+    opacity: 1;
+    transition: height 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms ease, content-visibility 320ms allow-discrete, overflow 0s 320ms allow-discrete;
+  }
+}

@@ -1,0 +1,21 @@
+/* The look of a tab list. Switching panels is the page's job: it needs the
+   arrow keys and aria-selected, which Radix and the like already do. */
+
+.lein-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+.lein-tabs > [role="tab"] {
+  margin: 0 0 -1px;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.lein-tabs > [role="tab"]:hover { color: var(--foreground); }
+.lein-tabs > [role="tab"][aria-selected="true"] { border-bottom-color: var(--neon); color: var(--foreground); }
+.lein-tabs > [role="tab"]:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+
+@media (pointer: coarse) { .lein-tabs > [role="tab"] { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: no-preference) { .lein-tabs > [role="tab"] { transition: color 160ms ease, border-color 160ms ease; } }

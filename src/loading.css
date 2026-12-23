@@ -1,0 +1,27 @@
+/* Waiting: three cells that light up in turn, on their own or in a button with
+   aria-busy, and a grey block where something will be. */
+
+.lein-loading { display: inline-block; vertical-align: middle; }
+.lein-loading::after, .lein-button[aria-busy="true"]::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 4px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='4' height='4'/%3E%3C/svg%3E") 0 0 / 6px 6px;
+}
+/* Stops the pointer only. The page still has to ignore a second submit. */
+.lein-button[aria-busy="true"] { pointer-events: none; }
+.lein-placeholder { display: block; min-height: 1em; background: color-mix(in oklab, var(--foreground) 9%, transparent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lein-loading::after, .lein-button[aria-busy="true"]::after { animation: lein-wait 1200ms steps(4, jump-none) infinite; }
+  .lein-placeholder { animation: lein-breathe 1200ms ease-in-out infinite alternate; }
+}
+@keyframes lein-wait { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes lein-breathe { to { opacity: 0.5; } }
+@media (forced-colors: active) {
+  .lein-loading::after, .lein-button[aria-busy="true"]::after { forced-color-adjust: none; background: CanvasText; }
+  .lein-placeholder { border: 1px solid; }
+}

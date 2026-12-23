@@ -1,0 +1,49 @@
+/* A list of things to do. With the popover attribute it opens under the button
+   whose popovertarget names it, with no script. Around Radix's menu it is only
+   the look. */
+
+.lein-menu {
+  box-sizing: border-box;
+  min-width: 11rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.lein-menu :is(button, a, [role^="menuitem"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lein-menu :is(button, a, [role^="menuitem"]):is(:hover, :focus-visible, [data-highlighted]) { background: color-mix(in oklab, currentColor 8%, transparent); }
+.lein-menu :is(button, a, [role^="menuitem"]):focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.lein-menu :is(button, a, [role^="menuitem"]):is(:disabled, [data-disabled]) { opacity: 0.5; pointer-events: none; }
+.lein-menu .lein-menu-danger { color: var(--destructive); }
+.lein-menu :is(hr, [role="separator"]) { height: 0; margin: 0.35rem 0; border: 0; border-top: 1px solid var(--border); }
+
+@supports (position-area: block-end) {
+  .lein-menu[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0.4rem 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+@media (pointer: coarse) { .lein-menu :is(button, a, [role^="menuitem"]) { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lein-menu[popover] { transition: opacity 160ms ease-out; }
+  @starting-style { .lein-menu[popover]:popover-open { opacity: 0; } }
+}

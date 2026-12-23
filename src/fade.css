@@ -1,0 +1,10 @@
+/* motion.js marks a .lein-fade element while it is off screen and again when it
+   comes back. Without the script there is no mark, so nothing is ever hidden.
+   Print and reduced motion ignore the marks. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-lein-fade="waits"] { opacity: 0; translate: 0 var(--lein-from, 8px); animation: none; }
+  [data-lein-fade="arrives"] { animation: lein-arrive 480ms ease-out var(--lein-after, 0ms) backwards; }
+}
+
+@keyframes lein-arrive { from { opacity: 0; translate: 0 var(--lein-from, 8px); } }

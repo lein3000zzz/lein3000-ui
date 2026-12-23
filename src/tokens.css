@@ -1,0 +1,31 @@
+/* Black, white and grey for light and dark, plus one accent, and a red that only
+   means something is wrong or cannot be undone.
+
+   Each colour holds both of its values and color-scheme picks one, so a part of
+   a page can be dark while the rest is light. Dark is any of the three switches
+   below. With none of them the page is light: system.css makes it follow the
+   system instead.
+
+   The names are shadcn's. Its --muted and --accent are left out on purpose:
+   they are surfaces there and text colours elsewhere. */
+
+:root {
+  color-scheme: light;
+
+  --background: light-dark(#ffffff, #000000);
+  --foreground: light-dark(#000000, #ffffff);
+  --card: light-dark(#ffffff, #0a0a0a);
+  --card-foreground: var(--foreground);
+  --muted-foreground: light-dark(#6e6e6e, #8a8a8a);
+  --border: light-dark(#d8d8d8, #262626);
+  --destructive: light-dark(oklch(52% 0.17 25), oklch(68% 0.16 25));
+
+  /* The accent. Set --accent-h for another hue, or --neon for another colour:
+     var(--foreground) makes everything monochrome. */
+  --accent-h: 250;
+  --neon: light-dark(oklch(50% 0.18 var(--accent-h)), oklch(82% 0.19 var(--accent-h)));
+  --ring: var(--neon);
+}
+
+.light, [data-theme="light"], [data-mode="light"] { color-scheme: light; }
+.dark, [data-theme="dark"], [data-mode="dark"] { color-scheme: dark; }

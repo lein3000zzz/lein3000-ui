@@ -1,0 +1,5 @@
+/* all.css for an app with Tailwind 4: over its reset and under its utilities, so
+   class="lein-button px-8" works. Colours the app sets itself win over these.
+   Import it after tailwindcss. */
+@layer theme, base, components, utilities;
+@import "./all.css" layer(components);

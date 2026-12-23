@@ -1,0 +1,15 @@
+/* A small label. With -live, a dot in the accent for something that is running. */
+
+.lein-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.lein-chip-strong { border-color: var(--foreground); color: var(--foreground); }
+.lein-chip-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--neon); }

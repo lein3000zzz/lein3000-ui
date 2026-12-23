@@ -1,0 +1,48 @@
+/* A pill with a thin outline. Works on a button and on a link. */
+
+.lein-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--foreground);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lein-button:hover { background: color-mix(in oklab, currentColor 8%, transparent); }
+.lein-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.lein-button:is(:disabled, [aria-disabled="true"]) { opacity: 0.5; pointer-events: none; }
+
+/* The one thing to do here. */
+.lein-button-primary { background: var(--foreground); color: var(--background); }
+.lein-button-primary:hover { background: color-mix(in oklab, var(--foreground) 82%, var(--background)); }
+
+/* No outline until the pointer is on it. */
+.lein-button-quiet { border-color: transparent; color: var(--muted-foreground); }
+.lein-button-quiet:hover { color: var(--foreground); }
+
+.lein-button-danger { border-color: var(--destructive); color: var(--destructive); }
+
+.lein-button-small { padding: 0.15rem 0.7rem; font-size: 0.75rem; }
+
+/* Round, for a single icon. Give it an aria-label. */
+.lein-button-icon { width: 2.2rem; height: 2.2rem; padding: 0; }
+.lein-button-icon.lein-button-small { width: 1.6rem; height: 1.6rem; }
+
+@media (pointer: coarse) {
+  .lein-button { min-height: 2.75rem; }
+  .lein-button-icon { min-width: 2.75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lein-button { transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease, transform 120ms ease; }
+  .lein-button:active { transform: scale(0.97); }
+}

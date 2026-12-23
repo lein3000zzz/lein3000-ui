@@ -1,0 +1,9 @@
+/* Rows with a thin line between them. -number lines figures up on the right. */
+
+.lein-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.lein-table :is(th, td) { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--border); text-align: start; }
+.lein-table :is(th, td):last-child { padding-right: 0; }
+.lein-table thead th { color: var(--muted-foreground); font-size: 0.75rem; font-weight: 400; }
+.lein-table tbody th { font-weight: inherit; }
+.lein-table tbody tr:last-child > * { border-bottom: 0; }
+.lein-table .lein-table-number { text-align: end; font-variant-numeric: tabular-nums; }

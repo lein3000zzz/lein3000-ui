@@ -1,0 +1,43 @@
+/* One of a few, side by side in a pill. Labels around radios, which need no
+   script, or buttons with aria-pressed or aria-checked. */
+
+.lein-choice {
+  display: inline-flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.lein-choice > :is(label, button) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.lein-choice > :is(label, button) + :is(label, button) { border-left: 1px solid var(--border); }
+.lein-choice > :is(label, button):first-of-type { border-start-start-radius: 999px; border-end-start-radius: 999px; }
+.lein-choice > :is(label, button):last-of-type { border-start-end-radius: 999px; border-end-end-radius: 999px; }
+/* Over the whole label and see-through, so it still takes clicks and focus. */
+.lein-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+.lein-choice > :is(label, button):hover { color: var(--foreground); }
+.lein-choice > :is(label:has(:checked), [aria-pressed="true"], [aria-checked="true"]) { background: var(--foreground); color: var(--background); }
+.lein-choice > :is(label:has(:focus-visible), button:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; z-index: 1; }
+.lein-choice > :is(label:has(:disabled), button:disabled) { opacity: 0.5; cursor: default; }
+
+@media (pointer: coarse) { .lein-choice > :is(label, button) { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lein-choice > :is(label, button) { transition: background-color 160ms ease, color 160ms ease; }
+}
+@media (forced-colors: active) {
+  .lein-choice > :is(label:has(:checked), [aria-pressed="true"], [aria-checked="true"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

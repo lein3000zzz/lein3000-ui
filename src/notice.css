@@ -1,0 +1,15 @@
+/* Something to tell the reader. Give it role="status", or role="alert" when it
+   cannot wait. It fits around a toast too. */
+
+.lein-notice {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+.lein-notice > :is(b, strong) { color: var(--foreground); font-weight: 550; }
+.lein-notice-danger { border-color: var(--destructive); }
+.lein-notice-danger > :is(b, strong) { color: var(--destructive); }

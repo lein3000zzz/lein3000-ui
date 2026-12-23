@@ -3,5 +3,27 @@
   "version": "0.0.0",
   "private": true,
   "description": "Shared look for my projects: colours, the hover box, dots and soft motion. Plain CSS and a little plain JS.",
-  "type": "module"
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./src/auto.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/motion.d.ts",
+      "default": "./src/motion.js"
+    },
+    "./auto": "./src/auto.js",
+    "./*.css": "./src/*.css"
+  },
+  "scripts": {
+    "demo": "node demo/build.js",
+    "test": "node demo/build.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
 }

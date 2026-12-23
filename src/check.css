@@ -1,0 +1,69 @@
+/* Checkbox, radio and switch. On an input, or on a button with aria-checked, as
+   Radix makes them. */
+
+.lein-check, .lein-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  height: 1.1rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--muted-foreground);
+  background: transparent;
+  color: var(--foreground);
+  vertical-align: -0.2em;
+  cursor: pointer;
+}
+.lein-check { width: 1.1rem; }
+.lein-check:is([type="radio"], [role="radio"]) { border-radius: 50%; }
+.lein-switch { width: 2.1rem; border-radius: 999px; }
+
+.lein-check:hover, .lein-switch:hover { border-color: var(--foreground); }
+.lein-check:focus-visible, .lein-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.lein-check:disabled, .lein-switch:disabled { opacity: 0.5; cursor: default; }
+:is(.lein-check, .lein-switch):is(:checked, [aria-checked="true"]) { border-color: var(--foreground); background: var(--foreground); }
+
+.lein-check::before, .lein-switch::before { content: ""; position: absolute; box-sizing: border-box; }
+/* A tick: two sides of a box, turned. */
+.lein-check::before {
+  top: 45%;
+  left: 50%;
+  width: 0.32rem;
+  height: 0.6rem;
+  border: 0 solid var(--background);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+  opacity: 0;
+}
+.lein-check:is([type="radio"], [role="radio"])::before {
+  top: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--background);
+}
+.lein-check:is(:checked, [aria-checked="true"])::before { opacity: 1; }
+
+.lein-switch::before {
+  top: 50%;
+  left: 0.2rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+  translate: 0 -50%;
+}
+.lein-switch:is(:checked, [aria-checked="true"])::before { left: calc(100% - 0.8rem); background: var(--background); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lein-check, .lein-switch { transition: background-color 160ms ease, border-color 160ms ease; }
+  .lein-check::before { transition: opacity 120ms ease; }
+  .lein-switch::before { transition: left 220ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms ease; }
+}
+/* Forced colours paint over the fills, so an input goes back to the system's own. */
+@media (forced-colors: active) {
+  input:is(.lein-check, .lein-switch) { appearance: auto; }
+  input:is(.lein-check, .lein-switch)::before { content: none; }
+}

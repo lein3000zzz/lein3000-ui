@@ -1,0 +1,7 @@
+/* Follow the system until data-theme or data-mode says otherwise. Load it after
+   tokens.css, and only where no switch means "whatever the system uses". Where a
+   missing .dark class means light, leave it out. */
+
+:root:not([data-theme], [data-mode]) { color-scheme: light dark; }
+:root.light { color-scheme: light; }
+:root.dark { color-scheme: dark; }

@@ -1,0 +1,13 @@
+/* Code, in a line of text or, on a <pre>, in a box of its own. */
+
+.lein-code { color: var(--foreground); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; }
+pre.lein-code {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+pre.lein-code:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
