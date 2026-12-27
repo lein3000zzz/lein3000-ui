@@ -11,6 +11,10 @@
 <body>
 <header class="bar">
   <strong>lein3000-ui</strong>
+  <fieldset id="palette" class="lein-choice" aria-label="Palette">
+    <label><input type="radio" name="palette" value="stark" checked>Stark</label>
+    <label><input type="radio" name="palette" value="soft">Soft</label>
+  </fieldset>
   <label>accent hue <input id="hue" type="range" min="0" max="359" value="250"> <output id="hue-value">250</output></label>
   <label><input id="mono" class="lein-switch" type="checkbox" role="switch"> no accent</label>
   <span class="line">

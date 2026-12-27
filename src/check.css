@@ -15,7 +15,7 @@
   vertical-align: -0.2em;
   cursor: pointer;
 }
-.lein-check { width: 1.1rem; }
+.lein-check { width: 1.1rem; border-radius: calc(var(--radius) * 0.4); }
 .lein-check:is([type="radio"], [role="radio"]) { border-radius: 50%; }
 .lein-switch { width: 2.1rem; border-radius: 999px; }
 

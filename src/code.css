@@ -5,6 +5,7 @@ pre.lein-code {
   margin: 0;
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--card);
   font-size: 0.8rem;
   line-height: 1.55;

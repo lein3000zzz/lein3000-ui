@@ -75,6 +75,12 @@ function choose(tab) {
   tab.focus();
 }
 
+const palette = document.getElementById("palette");
+const pick = () => (page.dataset.palette = palette.querySelector(":checked").value);
+palette.addEventListener("change", pick);
+// A reload can bring back the last choice.
+pick();
+
 const hue = document.getElementById("hue");
 hue.addEventListener("input", () => {
   page.style.setProperty("--accent-h", hue.value);

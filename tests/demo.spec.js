@@ -18,6 +18,13 @@ test("categories and their parts are sorted and fold", async ({ page }) => {
   await expect(page.locator(".category").nth(1).locator(".light .lein-button-primary").first()).toBeVisible();
 });
 
+test("the palette switch changes the page", async ({ page }) => {
+  const box = page.locator(".light .lein-box").first();
+  await expect(box).toHaveCSS("border-top-left-radius", "0px");
+  await page.locator("#palette").getByText("Soft").click();
+  await expect(box).toHaveCSS("border-top-left-radius", "10px");
+});
+
 for (const [name, width] of [["desktop", 1300], ["phone", 390]]) {
   test(`fits a ${name}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

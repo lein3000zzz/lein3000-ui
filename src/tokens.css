@@ -6,24 +6,40 @@
    below. With none of them the page is light: system.css makes it follow the
    system instead.
 
+   This palette is Stark. Others, like soft.css, set the same names under their
+   own data-palette, on <html> or on a part of the page.
+
    The names are shadcn's. Its --muted and --accent are left out on purpose:
    they are surfaces there and text colours elsewhere. */
 
 :root {
   color-scheme: light;
+  /* The hue of the accent, in every palette. */
+  --accent-h: 250;
+}
 
+:root, [data-palette="stark"] {
   --background: light-dark(#ffffff, #000000);
   --foreground: light-dark(#000000, #ffffff);
   --card: light-dark(#ffffff, #0a0a0a);
-  --card-foreground: var(--foreground);
   --muted-foreground: light-dark(#6e6e6e, #8a8a8a);
   --border: light-dark(#d8d8d8, #262626);
   --destructive: light-dark(oklch(52% 0.17 25), oklch(68% 0.16 25));
 
+  /* The outline of a button at rest. */
+  --outline: var(--foreground);
+
   /* The accent. Set --accent-h for another hue, or --neon for another colour:
      var(--foreground) makes everything monochrome. */
-  --accent-h: 250;
   --neon: light-dark(oklch(50% 0.18 var(--accent-h)), oklch(82% 0.19 var(--accent-h)));
+
+  /* Corners: of boxes and fields, and of buttons. Always with a unit. */
+  --radius: 0px;
+  --radius-button: 999px;
+}
+
+:root, [data-palette] {
+  --card-foreground: var(--foreground);
   --ring: var(--neon);
 }
 

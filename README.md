@@ -11,6 +11,7 @@ Plain CSS and a little plain JS, so it works in a React app and in a page with n
 | Category | File | Classes | What it is |
 | --- | --- | --- | --- |
 | Basics | `tokens.css` | | The colours, for light and dark |
+| | `soft.css` | `data-palette="soft"` | A second palette. See below |
 | | `fade.css` | `.lein-fade` | Settles in on scroll, both ways. Needs `motion.js` |
 | Buttons | `button.css` | `.lein-button`, `-primary`, `-quiet`, `-danger`, `-small`, `-icon` | Buttons, and links that look like them |
 | Containers | `box.css` | `.lein-box` | Corners that close into a frame on hover or keyboard focus |
@@ -63,6 +64,13 @@ Elements added later are picked up on their own.
 ## Dark mode
 
 Any of `class="dark"`, `data-theme="dark"` or `data-mode="dark"` on `<html>`. With none of them the page is light, or follows the system if `system.css` is loaded.
+
+## Palettes
+
+Both come in light and dark.
+
+- **Stark**, the default: pure black and white, square boxes, pill buttons.
+- **Soft**: near-black and off-white, quieter outlines and accent, round corners. Set `data-palette="soft"` on `<html>`, or on a part of the page along with a background and text colour of its own.
 
 ## Accent
 

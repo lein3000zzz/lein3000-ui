@@ -5,6 +5,7 @@
   width: max-content;
   max-width: 16rem;
   padding: 0.25rem 0.6rem;
+  border-radius: calc(var(--radius) * 0.6);
   background: var(--foreground);
   color: var(--background);
   font-size: 0.75rem;

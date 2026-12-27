@@ -1,0 +1,15 @@
+/* Soft: near-black and off-white instead of black and white, quieter outlines and
+   accent, and round corners. On with data-palette="soft", light or dark. */
+
+[data-palette="soft"] {
+  --background: light-dark(oklch(98% 0 0), oklch(18% 0 0));
+  --foreground: light-dark(oklch(24% 0 0), oklch(94% 0 0));
+  --card: light-dark(oklch(100% 0 0), oklch(22.5% 0 0));
+  --muted-foreground: light-dark(oklch(52% 0 0), oklch(72% 0 0));
+  --border: light-dark(oklch(91% 0 0), oklch(31% 0 0));
+  --destructive: light-dark(oklch(53% 0.16 25), oklch(73% 0.13 23));
+  --outline: light-dark(oklch(82% 0 0), oklch(42% 0 0));
+  --neon: light-dark(oklch(51% 0.13 var(--accent-h)), oklch(80% 0.11 var(--accent-h)));
+  --radius: 0.625rem;
+  --radius-button: 0.5rem;
+}

@@ -7,6 +7,7 @@
   min-width: 11rem;
   padding: 0.35rem;
   border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--card);
   color: var(--card-foreground);
 }
@@ -18,6 +19,7 @@
   width: 100%;
   padding: 0.4rem 0.7rem;
   border: 0;
+  border-radius: calc(var(--radius) * 0.6);
   background: transparent;
   color: inherit;
   font: inherit;
