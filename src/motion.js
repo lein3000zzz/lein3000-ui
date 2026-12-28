@@ -3,6 +3,7 @@
 // runs while nobody is doing anything.
 
 const GRID = 16;
+// How far the light reaches where --lein-glow is 1.
 const REACH = 125;
 
 /**
@@ -72,11 +73,15 @@ function dots(root) {
         measure();
       }
       pen.clearRect(0, 0, width, height);
-      pen.fillStyle = getComputedStyle(canvas).color;
+      const style = getComputedStyle(canvas);
+      const glow = parseFloat(style.getPropertyValue("--lein-glow"));
+      const reach = REACH * (Number.isNaN(glow) ? 1 : glow);
+      pen.fillStyle = style.color;
       for (let y = top; y < height; y += GRID) {
         for (let x = left; x < width; x += GRID) {
-          const near = 1 - Math.hypot(x - at.x, y - at.y) / REACH;
-          if (near > 0) {
+          const far = Math.hypot(x - at.x, y - at.y);
+          if (far < reach) {
+            const near = 1 - far / reach;
             // Behind the text, so never bright enough to fight it.
             pen.globalAlpha = Math.min(1, near * 1.4) * 0.6 * level;
             pen.beginPath();

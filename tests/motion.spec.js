@@ -27,6 +27,27 @@ test("a box is corners until the pointer is on it", async ({ page, show }) => {
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 
+test("--lein-glow sizes the dots and the frame's glow", async ({ page, show }) => {
+  await show(box, { css: `${boxCss} #box.half { --lein-glow: 0.5; } #box.none { --lein-glow: 0; }` });
+  const glow = async (name) => {
+    await page.mouse.move(900, 600);
+    await expect(page.locator("canvas")).toHaveCount(0);
+    await page.locator("#box").evaluate((element, value) => (element.className = `lein-box ${value}`), name);
+    await page.mouse.move(240, 140);
+    await expect(page.locator("canvas")).toHaveCount(1);
+    // Long enough for the dots and the frame to settle.
+    await page.waitForTimeout(900);
+    return { dots: await ink(page), shadow: await style(page.locator("#box"), "boxShadow") };
+  };
+  const [full, half, none] = [await glow(""), await glow("half"), await glow("none")];
+  expect(full.shadow).toContain("0px 0px 24px");
+  expect(half.shadow).toContain("0px 0px 12px");
+  expect(none.shadow).toContain("0px 0px 0px");
+  expect(half.dots).toBeGreaterThan(0);
+  expect(half.dots).toBeLessThan(full.dots * 0.6);
+  expect(none.dots).toBe(0);
+});
+
 test("the dots follow a box that grows", async ({ page, show }) => {
   await show(box, { css: `${boxCss} #box.tall { height: 300px; }` });
   await page.mouse.move(200, 140);

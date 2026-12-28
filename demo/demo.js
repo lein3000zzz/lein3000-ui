@@ -86,6 +86,11 @@ hue.addEventListener("input", () => {
   page.style.setProperty("--accent-h", hue.value);
   document.getElementById("hue-value").value = hue.value;
 });
+const glow = document.getElementById("glow");
+glow.addEventListener("input", () => {
+  page.style.setProperty("--lein-glow", glow.value);
+  document.getElementById("glow-value").value = glow.value;
+});
 document.getElementById("mono").addEventListener("change", (event) => {
   if (event.target.checked) {
     page.style.setProperty("--neon", "var(--foreground)");

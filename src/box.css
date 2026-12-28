@@ -1,6 +1,14 @@
 /* Two small corners that close into a full, softly glowing frame while the
    pointer is on the box or the keyboard is in it. Padding is the page's. */
 
+/* The size of the glow, dots included: 0.5 is half, 2 is double, 0 is none. Set
+   it on :root, or on a part of the page or a single box. */
+@property --lein-glow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 .lein-box {
   position: relative;
   isolation: isolate;
@@ -24,8 +32,8 @@
 
 .lein-box:is(:focus-visible, :has(:focus-visible)) {
   box-shadow:
-    0 0 24px color-mix(in oklab, var(--neon) 22%, transparent),
-    inset 0 0 24px color-mix(in oklab, var(--neon) 14%, transparent);
+    0 0 calc(24px * var(--lein-glow)) color-mix(in oklab, var(--neon) 22%, transparent),
+    inset 0 0 calc(24px * var(--lein-glow)) color-mix(in oklab, var(--neon) 14%, transparent);
 }
 .lein-box:is(:focus-visible, :has(:focus-visible))::before,
 .lein-box:is(:focus-visible, :has(:focus-visible))::after {
@@ -39,8 +47,8 @@
 @media (hover: hover) {
   .lein-box:hover {
     box-shadow:
-      0 0 24px color-mix(in oklab, var(--neon) 22%, transparent),
-      inset 0 0 24px color-mix(in oklab, var(--neon) 14%, transparent);
+      0 0 calc(24px * var(--lein-glow)) color-mix(in oklab, var(--neon) 22%, transparent),
+      inset 0 0 calc(24px * var(--lein-glow)) color-mix(in oklab, var(--neon) 14%, transparent);
   }
   .lein-box:hover::before, .lein-box:hover::after {
     width: calc(100% + 2px);

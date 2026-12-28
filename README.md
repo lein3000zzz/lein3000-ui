@@ -76,6 +76,14 @@ Both come in light and dark.
 
 Set `--accent-h` on `:root` for another hue, or `--neon: var(--foreground)` for none.
 
+## Glow
+
+`--lein-glow` sizes the glow of a box and the dots in it: `0.5` is half, `2` is double, `0` is none. Set it on `:root`, or on a single box:
+
+```css
+:root { --lein-glow: 0.6; }
+```
+
 ## Demo
 
 `npm run demo` writes `dist/demo.html`. Open it in a browser.
